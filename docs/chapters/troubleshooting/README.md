@@ -1,6 +1,6 @@
 # 🇸🇪 Felsökning 🇬🇧 Troubleshooting
 
-## 🇸🇪 Skrivaren skrivar utan filament 🇬🇧 The printer prints without filament 
+## 🇸🇪 Skrivaren skrivar utan filament 🇬🇧 The printer prints without filament
 
 === "🇸🇪"
 
