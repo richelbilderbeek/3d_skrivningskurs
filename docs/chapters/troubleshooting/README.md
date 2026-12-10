@@ -5,7 +5,7 @@
 === "🇸🇪"
 
     Skrivaren verkar skriva ut som vanligt, men inget filament
-    läggs på värmeplattan. 
+    läggs på värmeplattan.
 
     Möjlig orsak:
 
@@ -14,10 +14,10 @@
     Lösning:
 
     - Medan extrudern är varm,
-      tryck in filamentet djupare i extrudern. 
-      Använd hjulet på framsidan för att mata in det i extrudern. 
+      tryck in filamentet djupare i extrudern.
+      Använd hjulet på framsidan för att mata in det i extrudern.
       När du ser filament komma ut ur extrudern
-      vet du att filamentet når fram till extrudern. 
+      vet du att filamentet når fram till extrudern.
       Ta bort filamentet som just matades fram och starta om.
 
 === "🇬🇧"
