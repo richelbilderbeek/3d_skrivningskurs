@@ -7,6 +7,11 @@ repo_url = "https://github.com/richelbilderbeek/3d_skrivningskurs"
 repo_name = "richelbilderbeek/3d_skrivningskurs"
 edit_uri = "blob/main/docs/"
 
+# Count visitors per page with GoatCounter, see docs/javascripts/goatcounter.js
+extra_javascript = [
+  "javascripts/goatcounter.js",
+]
+
 nav = [
   { "Main page" = "index.md" },
   { "Böcker" = "books/README.md" },
