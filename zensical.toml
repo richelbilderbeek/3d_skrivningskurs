@@ -12,6 +12,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# 3D printing theme, see docs/stylesheets/3d_printing.css
+extra_css = [
+  "stylesheets/3d_printing.css",
+]
+
 nav = [
   { "Main page" = "index.md" },
   { "Böcker" = "books/README.md" },

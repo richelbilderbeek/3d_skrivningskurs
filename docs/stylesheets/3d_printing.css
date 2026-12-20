@@ -1,0 +1,200 @@
+/*
+ * 3D printing theme for the 3D skrivningskurs website.
+ *
+ * Ideas used:
+ *  - Header: a dark build plate with a grid, with a print head
+ *    that moves back and forth and lays down a line of filament
+ *  - Colours: orange filament, dark build plate,
+ *    and the red/green/blue X/Y/Z axes from the logo
+ *  - Headings: underlined by a stack of layer lines
+ *  - Content background: faint build plate grid
+ *  - Images and code blocks: look like printed parts with layer lines
+ */
+
+:root {
+  --filament-orange: #fa6831;
+  --filament-orange-dark: #d9531f;
+  --build-plate-dark: #2b2d31;
+  --build-plate-darker: #1e1f22;
+  --x-axis-red: #e5322d;
+  --y-axis-green: #2fb34a;
+  --z-axis-blue: #2a5ee8;
+  --grid-line: rgba(0, 0, 0, 0.03);
+}
+
+[data-md-color-scheme="slate"] {
+  --grid-line: rgba(255, 255, 255, 0.035);
+}
+
+/* Colours used by the theme itself */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--build-plate-dark);
+  --md-primary-fg-color--light: #3a3d42;
+  --md-primary-fg-color--dark: var(--build-plate-darker);
+  --md-accent-fg-color: var(--filament-orange);
+  --md-typeset-a-color: var(--filament-orange-dark);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: var(--filament-orange);
+}
+
+/* Header: a build plate with a grid */
+.md-header {
+  position: relative;
+  background-color: var(--build-plate-dark);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+
+/* The line of filament that is being printed under the header */
+.md-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    to bottom,
+    #ff8a5c 0%,
+    var(--filament-orange) 50%,
+    var(--filament-orange-dark) 100%
+  );
+  transform-origin: left;
+  animation: print-filament-line 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* The print head (nozzle) that prints the line of filament */
+.md-header::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 18px;
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    #9aa0a6 0%,
+    #9aa0a6 55%,
+    #c9a227 55%,
+    #c9a227 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 70% 55%, 58% 100%, 42% 100%, 30% 55%, 0 55%);
+  animation: move-print-head 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes print-filament-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes move-print-head {
+  from { left: -9px; }
+  to { left: calc(100% - 9px); }
+}
+
+/* Tabs below the header: a slightly lighter build plate */
+.md-tabs {
+  background-color: var(--md-primary-fg-color--light);
+  border-bottom: 2px solid var(--filament-orange);
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: var(--filament-orange);
+  opacity: 1;
+}
+
+/* Content background: a faint build plate grid */
+.md-main {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Headings: X/Y/Z axis colours and layer lines */
+.md-typeset h1 {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  padding-bottom: 0.4em;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--filament-orange) 0 2px,
+    transparent 2px 4px
+  );
+  background-size: 100% 8px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+}
+
+.md-typeset h2 {
+  border-left: 0.3em solid var(--x-axis-red);
+  padding-left: 0.5em;
+}
+
+.md-typeset h3 {
+  border-left: 0.25em solid var(--y-axis-green);
+  padding-left: 0.5em;
+}
+
+.md-typeset h4 {
+  border-left: 0.2em solid var(--z-axis-blue);
+  padding-left: 0.5em;
+}
+
+/* Images: printed parts with a hint of layer lines */
+.md-typeset img:not(.twemoji):not([src*="logo"]) {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 3px var(--filament-orange),
+    0 6px 0 -1px var(--build-plate-dark);
+}
+
+/* Code blocks: the G-code on the printer's screen */
+.md-typeset pre > code {
+  border-left: 4px solid var(--filament-orange);
+}
+
+/* Navigation: active item in filament orange */
+.md-nav__link--active,
+.md-nav__link:hover {
+  color: var(--filament-orange-dark) !important;
+}
+
+[data-md-color-scheme="slate"] .md-nav__link--active,
+[data-md-color-scheme="slate"] .md-nav__link:hover {
+  color: var(--filament-orange) !important;
+}
+
+/* Footer: the build plate again, with a printed edge */
+.md-footer {
+  background-color: var(--build-plate-darker);
+  border-top: 3px solid var(--filament-orange);
+}
+
+/* Buttons: an orange filament spool */
+.md-typeset .md-button--primary {
+  background-color: var(--filament-orange);
+  border-color: var(--filament-orange);
+  color: #fff;
+}
+
+.md-typeset .md-button:hover {
+  background-color: var(--filament-orange-dark);
+  border-color: var(--filament-orange-dark);
+  color: #fff;
+}
+
+/* Respect users that do not want moving things */
+@media (prefers-reduced-motion: reduce) {
+  .md-header::before { animation: none; transform: scaleX(1); }
+  .md-header::after { animation: none; left: calc(100% - 9px); }
+}
