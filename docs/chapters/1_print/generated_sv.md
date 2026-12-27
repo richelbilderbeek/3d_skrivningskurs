@@ -99,15 +99,15 @@ Igen, regeln är att, under din första skrivning,
 måste du kollar på skrivaren hela tiden.
 Målet är att du ser hur en vanligt/lyckande skrivning ser ut.
 
-Så, vad ser du att skrivaren gör först?
+**Q1**: Vad ser du att skrivaren gör först?
 
-Kolla på skärmen av 3D skrivaren.
+**Q2**: Kolla på skärmen av 3D skrivaren.
 Hur länge ska din 3D tryck tar?
 
 ![Skärm av skrivaren](1_printer_screen.jpg)
 
 
-På värmebädden (plattan där skriving tar plats på),
+**Q3**: På värmebädden (plattan där skriving tar plats på),
 på framsida finns en symbol av en fingeravtryck.
 Vad tror du att den betyder?
 
@@ -154,6 +154,9 @@ Det visas här:
 ![Mainsail shows the temperatures](mainsail_1145_cool_down_annotated.png)
 
 
+**Q4**: hur länge tog det för din 3D-utskrift att kylas ner
+till under 30 grader Celsius?
+
 När värmebädden är under 30 grader Celsius,
 kan du ta bort din 3D-utskrift med **verktyg** (dvs. **inte** dina händer).
 Använd ett metallverktyg för att peta i botten av din 3D-utskrift
@@ -166,5 +169,7 @@ När 3D-utskriften är lös, använd **ett verktyg** för att trycka bort den fr
 
 
 Om allt lyckades: grattis, du har skrivit ut din första sak!
+
+**Q5**: visar ditt 3D-skrivning till en lärare.
 
 ![The printed cube](1_printed_cube.jpg)

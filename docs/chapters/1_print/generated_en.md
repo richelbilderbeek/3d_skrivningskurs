@@ -100,15 +100,15 @@ Again, the rule is that, during your first print,
 you have to look at the printer all the time.
 The goal is that you see what a normal/successful print looks like.
 
-So, what do you see the printer doing first?
+**Q1**: What do you see the printer doing first?
 
-Look at the screen of the 3D printer.
+**Q2**: Look at the screen of the 3D printer.
 How long should your 3D print take?
 
 ![Skärm av skrivaren](1_printer_screen.jpg)
 
 
-On the heating bed (the plate where the printing takes place),
+**Q3**: On the heating bed (the plate where the printing takes place),
 on the front there is a symbol of a fingerprint.
 What do you think it means?
 
@@ -157,6 +157,9 @@ It is shown here:
 ![Mainsail shows the temperatures](mainsail_1145_cool_down_annotated.png)
 
 
+**Q4**: how long did it take for your 3D print too cool down to below
+30 degreed Celsius?
+
 When the heat bed is less than 30 degrees Celsius,
 you can remove your 3D print with **tools** (i.e. **not** your hands).
 Use a metal tool to poke at the bottom of your 3D print
@@ -169,5 +172,7 @@ When the 3D print is loose, use **a tool** to push it off the 3D printer
 
 
 If everything was successful: congratulations, you have printed your first thing!
+
+**Q5**: show you work to a teacher.
 
 ![The printed cube](1_printed_cube.jpg)
